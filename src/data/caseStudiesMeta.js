@@ -29,7 +29,7 @@ export const caseStudiesMeta = [
     cardIntro:
       "Three rooms instead of pages, a career archive walked one scroll per year, and a hero of canvas particles that scatter under the cursor.",
     datePublished: "2026-08-16",
-    dateModified: "2026-08-16",
+    dateModified: "2026-09-06",
     year: "2025",
   },
   {
@@ -47,7 +47,7 @@ export const caseStudiesMeta = [
     cardIntro:
       "A B2B site that had drifted into looking like everyone else, rebuilt as a 39-token design system in hand-written code inside HubSpot.",
     datePublished: "2026-08-02",
-    dateModified: "2026-08-02",
+    dateModified: "2026-09-06",
     year: "2025 - 2026",
   },
   {
@@ -65,7 +65,7 @@ export const caseStudiesMeta = [
     cardIntro:
       "An interactive realm map, a status-tagged catalogue and a free-novella funnel, built in Vue 3 for a fantasy saga.",
     datePublished: "2026-08-01",
-    dateModified: "2026-08-01",
+    dateModified: "2026-09-06",
     year: "2024",
   },
   {
@@ -83,7 +83,7 @@ export const caseStudiesMeta = [
     cardIntro:
       "Online booking, self-updating seasonal menus and a design that matches the venue, for a client retained since 2020.",
     datePublished: "2026-06-29",
-    dateModified: "2026-07-05",
+    dateModified: "2026-09-06",
     year: "2026",
   },
 ];
