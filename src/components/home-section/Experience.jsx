@@ -3,6 +3,7 @@ import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
+import { sectionContainer, sectionHeader, sectionLabel, sectionSubtitle, sectionTitle } from '../common/sectionHeader';
 import { experiences } from '../../data/experienceData';
 
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
@@ -195,13 +196,10 @@ const Section = styled.section`
 `;
 
 const Container = styled.div.attrs({ className: 'experience-Container' })`
-  max-width: 1805px;
-  width: 100%;
-  margin: 0 auto;
+  ${sectionContainer}
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-sizing: border-box;
 
   @media (max-width: 1415px) {
     height: auto;
@@ -214,44 +212,18 @@ const Container = styled.div.attrs({ className: 'experience-Container' })`
 `;
 
 const Header = styled.div.attrs({ className: 'experience-Header' })`
-  margin-bottom: 24px;
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding-left: 136px;
-  padding-right: 120px;
-
-  @media (max-width: 968px) {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0 2rem 0 6rem;
-  }
-
-  @media (max-width: 426px) {
-    padding: 0 2rem;
-  }
+  ${sectionHeader}
 `;
 
 const HeaderLeft = styled.div``;
 
 const Label = styled.span`
-  display: block;
-  font-size: 2rem;
-  color: #282828;
-  line-height: 1.2;
-  font-weight: 800;
-  min-height: 1.2em; /* reserves space before text appears so Title doesn't jump */
+  ${sectionLabel}
 `;
 
 const Title = styled.h2.attrs({ className: 'experience-Title' })`
-  font-weight: 700;
-  color: #FF3863;
-  margin-bottom: 16px;
+  ${sectionTitle}
   opacity: 0;
-  letter-spacing: 0;
   transform: translateX(-50px);
   animation: experienceTitleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
 
@@ -261,19 +233,10 @@ const Title = styled.h2.attrs({ className: 'experience-Title' })`
 `;
 
 const Subtitle = styled.p.attrs({ className: 'experience-Subtitle' })`
-  font-size: 20px;
-  color: #282828;
-  max-width: 460px;
-  margin-top: 2rem;
+  ${sectionSubtitle}
   opacity: 0;
   transform: translateX(50px);
   animation: experienceSubtitleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
-
-  @media (max-width: 968px) {
-    font-size: 18px;
-    max-width: 400px;
-    margin-top: 0;
-  }
 
   @keyframes experienceSubtitleIn {
     to { opacity: 1; transform: translateX(0); }

@@ -17,8 +17,8 @@ import {
   WARM,
 } from "../case-study";
 
-export const InsightCards = ({ items, withIntro = true }) => (
-  <Grid>
+export const InsightCards = ({ items, withIntro = true, compact = false }) => (
+  <Grid $compact={compact}>
     {items.map((item) => (
       <Card key={item.slug} to={`/insights/${item.slug}`}>
         <Topic>{item.tag}</Topic>
@@ -57,8 +57,21 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
+  /* compact (homepage): four narrower cards, 3rem apart, centred in the
+     section; 2x2 below 1300px so they don't get cramped. */
+  ${({ $compact }) =>
+    $compact &&
+    `
+    grid-template-columns: repeat(4, minmax(0, 17.75rem));
+    column-gap: 3rem;
+    justify-content: center;
+    @media (max-width: 1300px) {
+      grid-template-columns: repeat(2, minmax(0, 17.75rem));
+    }
+  `}
   @media (max-width: 1000px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
   }
   @media (max-width: 640px) {
     grid-template-columns: 1fr;

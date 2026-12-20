@@ -97,8 +97,9 @@ export const CrumbLink = styled(Link)`
 export const CrumbDivider = styled.span`
   color: ${RULE};
 `;
+/* The current page in the site's pink, as on /work. */
 export const CrumbCurrent = styled.span`
-  color: ${INK};
+  color: #ff3863;
 `;
 
 /* Home / Work / <this study>. `current` is the study's display name. */

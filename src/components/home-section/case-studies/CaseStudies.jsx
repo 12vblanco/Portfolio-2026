@@ -4,6 +4,7 @@ import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
+import { sectionContainer, sectionHeader, sectionLabel, sectionSubtitle, sectionTitle } from '../../common/sectionHeader';
 import CarouselControls from './CarouselControls';
 import { caseStudies } from './CaseStudies';
 
@@ -442,13 +443,10 @@ const Section = styled.section.attrs({ className: 'caseStudies-Section' })`
 `;
 
 const Container = styled.div.attrs({ className: 'caseStudies-Container' })`
-  max-width: 1805px;
-  width: 100%;
-  margin: 0 auto;
+  ${sectionContainer}
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-sizing: border-box;
 
   @media (max-width: 1415px) {
     height: auto;
@@ -461,44 +459,18 @@ const Container = styled.div.attrs({ className: 'caseStudies-Container' })`
 `;
 
 const Header = styled.div.attrs({ className: 'caseStudies-Header' })`
-  margin-bottom: 24px;
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding-left: 136px;
-  padding-right: 120px;
-
-  @media (max-width: 968px) {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0 2rem 0 6rem;
-  }
-
-  @media (max-width: 426px) {
-    padding: 0 2rem;
-  }
+  ${sectionHeader}
 `;
 
 const HeaderLeft = styled.div.attrs({ className: 'caseStudies-HeaderLeft' })``;
 
 const Label = styled.span.attrs({ className: 'caseStudies-Label' })`
-  display: block;
-  font-size: 2rem;
-  color: #282828;
-  line-height: 1.2;
-  font-weight: 800;
-  min-height: 1.2em;
+  ${sectionLabel}
 `;
 
 const Title = styled.h2.attrs({ className: 'caseStudies-Title' })`
-  font-weight: 700;
-  color: #FF3863;
-  margin-bottom: 16px;
+  ${sectionTitle}
   opacity: 0;
-    letter-spacing: 0;
   transform: translateX(-50px);
   animation: caseStudiesTitleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
 
@@ -508,19 +480,10 @@ const Title = styled.h2.attrs({ className: 'caseStudies-Title' })`
 `;
 
 const Subtitle = styled.p.attrs({ className: 'caseStudies-Subtitle' })`
-  font-size: 20px;
-  color: #282828;
-  max-width: 460px;
-  margin-top: 2rem;
+  ${sectionSubtitle}
   opacity: 0;
   transform: translateX(50px);
   animation: caseStudiesSubtitleIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
-
-  @media (max-width: 968px) {
-    font-size: 18px;
-    max-width: 400px;
-    margin-top: 0;
-  }
 
   @keyframes caseStudiesSubtitleIn {
     to { opacity: 1; transform: translateX(0); }

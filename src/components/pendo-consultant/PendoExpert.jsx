@@ -3,6 +3,7 @@ import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
+import { sectionContainer, sectionHeader, sectionLabel, sectionSubtitle, sectionTitle } from '../common/sectionHeader';
 import { LINKS } from '../../data/siteConfig';
 import cert1 from '../../assets/pendoCert/cert1.webp';
 import cert2 from '../../assets/pendoCert/cert2.webp';
@@ -258,13 +259,10 @@ const Section = styled.section.attrs({ className: 'pendoExpert-Section' })`
 `;
 
 const Container = styled.div.attrs({ className: 'pendoExpert-Container' })`
-  max-width: 1805px;
-  width: 100%;
-  margin: 0 auto;
+  ${sectionContainer}
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-sizing: border-box;
 
   @media (max-width: 1415px) {
     height: auto;
@@ -277,58 +275,21 @@ const Container = styled.div.attrs({ className: 'pendoExpert-Container' })`
 `;
 
 const Header = styled.div.attrs({ className: 'pendoExpert-Header' })`
-  margin-bottom: 1.2rem;
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding-left: 136px;
-  padding-right: 120px;
-
-  @media (max-width: 968px) {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0 2rem 0 6rem;
-  }
-
-  @media (max-width: 426px) {
-    padding: 0 2rem;
-  }
+  ${sectionHeader}
 `;
 
 const HeaderLeft = styled.div.attrs({ className: 'pendoExpert-HeaderLeft' })``;
 
 const Label = styled.span.attrs({ className: 'pendoExpert-Label' })`
-  display: block;
-  font-size: 2rem;
-  color: #282828;
-  line-height: 1.2;
-  font-weight: 800;
-  min-height: 1.2em;
+  ${sectionLabel}
 `;
 
 const Title = styled.h2.attrs({ className: 'pendoExpert-Title' })`
-  font-weight: 700;
-  color: #FF3863;
-  margin-bottom: 0;
-  line-height: 1.1;
-  letter-spacing: 0;
+  ${sectionTitle}
 `;
 
 const Subtitle = styled.p.attrs({ className: 'pendoExpert-Subtitle' })`
-  font-size: 20px;
-  color: #282828;
-  max-width: 460px;
-  margin-top: 2rem;
-
-  @media (max-width: 968px) {
-    font-size: 18px;
-  }
-  @media (max-width: 426px) {
-    margin-top: 0;
-  }
+  ${sectionSubtitle}
 
   strong {
     font-weight: 800;
