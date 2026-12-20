@@ -3,7 +3,8 @@
 // section and as full pages at /insights/<slug>.
 // Each entry supports: slug, tag, title, name, date, read, subtitle, pills,
 // meta (title/description for the article page <head>), datePublished,
-// dateModified, sections, quote.
+// dateModified, sections, quote, titleBreak (H1 breaks the line after the
+// first colon).
 // Each section supports: heading, paragraphs, and optionally
 //   figure: key into ARTICLE_FIGURES (see ArticleFigures.jsx)
 //   list:   [{ term, text }] definition-style bullets
@@ -705,79 +706,157 @@ claude mcp add --transport http pendo \\
   },
 
   {
-    published: false,
+    published: true,
     slug: "pendo-guide-throttling",
     tag: "Pendo Guides",
-    title: "Pendo guide throttling: stop spamming your users",
+    title: "Pendo guide throttling: Stop spamming your users",
+    titleBreak: true, // article H1 breaks the line after the colon
     name: "Victor Blanco - Pendo consultant",
-    date: "2026", // set on publish
-    datePublished: "2026-07-15", // set on publish
-    dateModified: "2026-07-15", // set on publish
-    read: "4 min read",
+    date: "December 2026",
+    datePublished: "2026-12-20",
+    dateModified: "2026-12-20",
+    read: "6 min read",
     pills: [
       "Pendo guides",
       "Guide throttling",
+      "Guide ordering",
       "User onboarding",
       "In-app messaging",
       "Guide fatigue",
     ],
     subtitle:
-      "Guides are the most visible thing Pendo does, which makes them the easiest thing to overdo. Throttling is the difference between in-app guidance and in-app noise.",
+      "Guides are the part of Pendo your users actually see, so they're also the easiest part to overdo. Throttling controls how often automatic guides appear, and it's worth setting up properly before your next big launch.",
     meta: {
-      title: "Pendo Guide Throttling Best Practices | Victor Blanco",
+      title: "Pendo Guide Throttling and Ordering Best Practices | Victor Blanco",
       description:
-        "How to configure Pendo guide throttling so users get helpful guidance, not popup noise: frequency caps, settings that work for SaaS, and measuring fatigue.",
+        "How Pendo guide throttling and ordering work, which guide settings bypass them, the intervals I recommend to clients, and how to measure guide fatigue.",
     },
     quote: null,
     sections: [
       {
         heading: null,
         paragraphs: [
-          "Every team that gets access to Pendo guides goes through the same arc: excitement, a burst of announcements and walkthroughs, then a slow realisation that users have started dismissing everything on sight. The product did not get worse. The guides trained people to ignore them.",
+          "When a team first gets Pendo guides, they tend to use them a lot. Product adds a walkthrough, marketing adds an announcement, customer success adds a survey. A few months later, users are closing every guide as soon as it appears, including the useful ones.",
+          "Throttling is the setting that prevents this. Below is how it works according to Pendo's current documentation, the guide settings that can override it, and the intervals I usually start clients on.",
         ],
       },
       {
-        heading: "What throttling actually controls",
+        heading: "How throttling works",
         paragraphs: [
-          "Pendo's throttling settings limit how many guides a visitor can be shown in a given window, and how those guides queue when several are eligible at once. Without it, a returning user who matches three segments gets three popups stacked on their first session back. With it, guides take turns: the most important one shows, the rest wait.",
+          "Throttling sets a minimum amount of time between automatic guides for each visitor. You enter a number and choose minutes, hours or days, and Pendo shows one guide per interval. With \"1 guide every 1 day\", a visitor who has just seen an automatic guide won't see another one until the next day.",
+          "The timer starts when the visitor dismisses or completes the previous guide, not when that guide first appears. Only public guides count. If you move the last guide a visitor saw back to Draft or Staged, or delete it, the timer no longer applies and the next guide can show straight away.",
+          "It also covers less than people expect. Throttling only applies to overlay guides that activate Automatically. Embedded guides aren't included, and neither are guides that visitors open themselves, such as badge guides, target element guides and guides launched from the Resource Center. It's set per application, so on a multi-app subscription each app has its own order and interval. You'll also need Web SDK 2.8.0 or later, or Mobile SDK 2 or later, so check this on older installs.",
         ],
       },
       {
-        heading: "Symptoms you have a guide problem",
+        heading: "Turning it on",
         paragraphs: [
-          "You rarely need a survey to detect guide fatigue. The data shows it first:",
+          "It only takes a minute. You'll need Guide Publisher or admin permissions, and changes apply immediately.",
+        ],
+        steps: [
+          {
+            label: "Open Ordering",
+            text: "Go to Guides > Guides and open the Ordering tab. On a multi-app subscription, select the application first. You can't throttle across apps.",
+          },
+          {
+            label: "Set the interval",
+            text: "Select Off next to Guide Throttling, turn on the toggle, enter a number, choose Minute, Hour or Day, then Save.",
+          },
+          {
+            label: "Share it",
+            text: "The header will show your setting, for example 1 guide every 1 day. Make sure every team that publishes guides knows what it is.",
+          },
+        ],
+      },
+      {
+        heading: "Guide order matters too",
+        paragraphs: [
+          "The Ordering tab also lists your automatic guides in the order they'll display. Throttling controls when the next guide can appear, and the order controls which guide that is. New automatic guides are added to the bottom of the list, and in most subscriptions I audit nobody has reordered them, so the order is simply the order the guides were created in.",
+          "Pendo doesn't follow the list strictly. It checks where the visitor is first: if the next guide is anchored to a page the visitor isn't on, or to an element that isn't on screen, the next eligible guide shows instead. So a sitewide guide lower down the list often appears first, because it's eligible everywhere. Anchoring guides to the page they relate to keeps them in context and in their place in the order.",
+        ],
+        recommendation:
+          "Order guides by priority rather than by which team created them. I put urgent or blocking messages first, then onboarding, then announcements, and research and surveys last. Guide categories (Onboarding, Education, Announcements and so on) help keep this organised as the list grows, and you can filter the Ordering tab by category.",
+      },
+      {
+        heading: "Choosing an interval",
+        paragraphs: [
+          "The right interval depends on how often people use your application. If they use it every day, you can show fewer guides per session, because they'll be back tomorrow. If they use it once a month, a long interval means most of your guides never get shown. Pendo's documentation suggests basing the setting on your usage data for this reason, and it's why throttling is set per app.",
+        ],
+        recommendation:
+          "For products people use daily, I start with one guide a day. For tools used weekly or less, one every 30 minutes, with only the one or two most urgent guides set to ignore throttling. After that, adjust it based on your guide metrics rather than on launch deadlines.",
+      },
+      {
+        heading: "Settings that bypass throttling",
+        paragraphs: [
+          "In my experience, problems usually come from individual guide settings that override throttling rather than from the interval itself. Mobile has fewer of these: you can't set a single mobile guide to ignore throttling, and guides set to show when the app launches always take priority, one per session.",
+        ],
+        table: {
+          head: ["Setting", "Effect on throttling", "Use it when"],
+          rows: [
+            [
+              "Ignore guide throttling",
+              "Shows the guide as soon as the visitor is eligible, ahead of the numbered list. All guides with this setting display one after another in the same session.",
+              "The message is urgent, for example an outage, a security notice or a breaking change.",
+            ],
+            [
+              "Repeat guide display",
+              "Shows a dismissed guide again every 1 to 10,000 hours or days. It follows throttling unless Ignore guide throttling is also on.",
+              "The visitor needs to take an action, and a segment rule removes them from the guide once they have.",
+            ],
+            [
+              "Snooze Guide button",
+              "The first display follows the order and the interval. When the snooze period ends, the guide reappears without waiting for throttling.",
+              "Visitors need a \"not now\" option and the guide is worth showing again.",
+            ],
+            [
+              "Automatically plus Target Element",
+              "Shows automatically once, then only when the visitor uses the element. Repeat guide display is overridden.",
+              "You want to introduce something once, then offer help when the visitor needs it.",
+            ],
+            [
+              "Delay guide display",
+              "Waits up to 60 seconds after the visitor becomes eligible before showing an automatic web guide.",
+              "Guides appear the moment a page loads and get in the way.",
+            ],
+          ],
+        },
+        recommendation:
+          "Use Ignore guide throttling on one or two guides per app at most, and anchor each one to a specific page. Guides with this setting all display one after another, so a new user logging in for the first time could see all of them at once. If a guide only gets noticed with Repeat guide display turned on, it's usually better to change the message or the timing. Pendo's documentation gives the same advice.",
+      },
+      {
+        heading: "Reduce the number of automatic guides",
+        paragraphs: [
+          "Throttling works best with a short list. Before changing the interval, I review every public automatic guide in four areas:",
         ],
         list: [
           {
-            term: "Rising dismiss rates",
-            text: "guides that performed well at launch now get closed within a second of appearing.",
+            term: "Activation",
+            text: "does it need to appear automatically? Most feature explanations work just as well as a badge next to the feature or an item in the Resource Center, which visitors open when they need it. Neither counts towards throttling.",
           },
           {
-            term: "Falling completion",
-            text: "multi-step walkthroughs lose users at step one, not at the hard step in the middle.",
+            term: "Location",
+            text: "is it anchored to a page? A guide on the page it describes makes sense in context. A sitewide guide can appear while the visitor is doing something unrelated.",
           },
           {
-            term: "Support tickets about popups",
-            text: "when users take time to complain about messaging, the threshold was crossed long ago.",
+            term: "Segment",
+            text: "is it only shown to the people who need it? Targeting visitors who haven't used the feature yet cuts down the number of guides each person sees.",
           },
           {
-            term: "NPS comments",
-            text: "the word 'popups' appearing in detractor comments is the clearest signal Pendo will ever give you.",
+            term: "Relevance",
+            text: "is it still needed? Duplicate guides, expired announcements and guides from old launches all take up space in the order. Turn them off.",
           },
         ],
-        pull: "Every guide a user dismisses makes the next one easier to dismiss.",
+        pull: "Every guide a user dismisses without reading makes the next one easier to dismiss.",
       },
       {
-        heading: "Settings that work for most SaaS products",
+        heading: "Measure engagement, not views",
         paragraphs: [
-          "Defaults depend on product type, but this configuration is the starting point I use with clients: at most one guide per session for announcements, onboarding walkthroughs exempt from throttling but limited to one active walkthrough per product area, snooze options enabled on everything, and a minimum gap of a day between non-critical guides. Then stagger launches: when three teams ship guides the same week, the queue decides what users see, not the teams.",
+          "Guide views can be misleading. An automatic guide keeps appearing until the visitor interacts with it, and each page reload counts as another view, so a guide that people ignore can still have a high view count.",
+          "Pendo's Guide effectiveness report, on the Effectiveness tab of the Guides page, gives a better picture. It needs Guides Pro. Engagement rate excludes close, dismiss and snooze actions, so it only counts visitors who actually interacted with the guide. Completion rate shows how many visitors reached the final step of a multi-step guide. Goal adoption shows whether visitors went on to use the Feature, Page or Track Event the guide was promoting.",
+          "The Performance tab plots each guide against a weighted benchmark. Guides in the bottom-right quadrant, labelled Potential opportunities, have lots of visitors but below-benchmark results. These are the guides people see most and act on least, so they're the first place to look for fatigue, and small improvements to them make the biggest difference.",
         ],
-      },
-      {
-        heading: "Measure fatigue, not just views",
-        paragraphs: [
-          "Guide analytics default to counting views, which rewards exactly the wrong behaviour. The numbers worth watching are dismissal rate, time-to-dismiss, and completion by step. A guide seen by fewer users at the right moment beats one seen by everyone at the wrong one. If your guides are tagged and throttled properly, those metrics tell you which messages earn their place in the product and which are just noise with a brand colour.",
-        ],
+        recommendation:
+          "Set a goal on every automatic guide before publishing it, and check the Performance tab about a month after changing the interval. If engagement on your main guides goes up while total views go down, throttling is doing its job. I also review the guide list in every Pendo audit, because like tags, it tends to grow without anyone owning it.",
       },
     ],
   },
@@ -1044,5 +1123,8 @@ export const publishedInsights = insightsData
   .filter((item) => item.published)
   .sort((a, b) => b.datePublished.localeCompare(a.datePublished));
 
+// Drafts open in `npm run dev` only, so they can be reviewed before publishing.
 export const getInsightBySlug = (slug) =>
-  publishedInsights.find((item) => item.slug === slug);
+  (import.meta.env?.DEV ? insightsData : publishedInsights).find(
+    (item) => item.slug === slug,
+  );
