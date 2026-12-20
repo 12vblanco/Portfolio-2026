@@ -21,10 +21,10 @@ export const experiences = [
     description: 'I owned the whole process from design to execution.\n\nManaged the full lifecycle of a WordPress site for Edinburgh Council, creating a platform for community groups in North Edinburgh to connect and share information. Enhanced functionality by leveraging existing modules and customizing plugins to improve styling, user engagement, and overall performance.\n\nCollaborated effectively with stakeholders to deliver tailored website customizations, ensuring a user-centric platform that met community needs.',
   },
   {
-    position: 'Bsc (Hons) Web Design & Development',
+    position: 'BSc (Hons) Web Design & Development',
     company: 'Edinburgh Napier University',
     date: 'September 2020 - December 2024',
     side: 'right',
-    description: 'First Honours degree and class medal for best academic performance!!\n\nComprehensive degree covering key areas as web and mobile programming, interaction design, and UX. Studied modules in Practical Interaction Design, Web Technologies, and UX Research Methods. Developed skills in designing visual interfaces, database development, and working on collaborative projects, culminating in a dissertation titled "Performance comparison of an art portfolio website built in Vue, Angular and React using common browser-based tools."',
+    description: 'First Honours degree and class medal for best academic performance.\n\nComprehensive degree covering key areas as web and mobile programming, interaction design, and UX. Studied modules in Practical Interaction Design, Web Technologies, and UX Research Methods. Developed skills in designing visual interfaces, database development, and working on collaborative projects, culminating in a dissertation titled "Performance comparison of an art portfolio website built in Vue, Angular and React using common browser-based tools."',
   },
 ];

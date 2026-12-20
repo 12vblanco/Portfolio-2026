@@ -16,14 +16,14 @@ export const reviewsData = [
   {
     id: 3,
     name: 'Sujin K.',
-    company: 'Sujin Kim',
+    company: 'Artist portfolio',
     rating: 5,
     text: 'Victor is absolutely amazing developer to work with. He is very responsible, professional, and his kind advice will make your project even better. Attentive, caring person to work with and I\'ll definitely work with him again.',
   },
   {
     id: 4,
     name: 'Ben T.',
-    company: 'Ben Seelen',
+    company: 'Website build',
     rating: 5,
     text: 'Victor is incredible to work with. He was flexible, patient and delivered work that was of a high quality. I would highly recommend working with Victor for any project. Will be working with Victor again.',
   },

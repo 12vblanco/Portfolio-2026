@@ -48,7 +48,7 @@ export const HeroStamp = ({ id, href = LINKS.calendly }) => {
         </defs>
         <text fontSize="10" fontWeight="600" fill="#282828" letterSpacing="3" fontFamily="inherit">
           <textPath href="#stamp-circle-path">
-            BOOK A FREE 30 MINUTES CALL  •
+            BOOK A FREE 30-MINUTE CALL  •
           </textPath>
         </text>
       </Ring>
