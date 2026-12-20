@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { prefersReducedMotion } from "../../utils/motion";
-import { MONO } from "./primitives.jsx";
+import { INK, WARM, frame } from "./primitives.jsx";
 
 export const Clip = ({ src, poster, width, height, label }) => {
   const ref = useRef(null);
@@ -37,7 +37,7 @@ export const Clip = ({ src, poster, width, height, label }) => {
   };
 
   return (
-    <ClipWrap data-reveal>
+    <ClipWrap>
       <Video
         ref={ref}
         src={src}
@@ -51,48 +51,38 @@ export const Clip = ({ src, poster, width, height, label }) => {
         aria-label={label}
       />
       <Toggle type="button" onClick={toggle}>
-        {playing ? "❚❚ Pause" : "▶ Play"}
+        {playing ? "Pause recording" : "Play recording"}
       </Toggle>
     </ClipWrap>
   );
 };
 
-const ClipWrap = styled.div`
-  position: relative;
-  line-height: 0;
-`;
+const ClipWrap = styled.div``;
 /* Matches ShotImg, so a clip and a screenshot sit together without a seam. */
 const Video = styled.video`
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  border: 1px solid #e5e5e5;
+  ${frame}
   background: rgba(40, 40, 40, 0.025);
 `;
 const Toggle = styled.button`
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  font-family: ${MONO};
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1;
-  padding: 8px 12px 7px;
-  color: #fffefa;
-  background: rgba(40, 40, 40, 0.72);
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  color: ${INK};
+  text-decoration: underline;
+  text-decoration-color: ${WARM};
+  text-underline-offset: 4px;
   cursor: pointer;
-  backdrop-filter: blur(4px);
-  transition: background 0.2s ease;
   &:hover {
-    background: #ff3863;
+    color: ${WARM};
   }
   &:focus-visible {
-    outline: 2px solid #ff3863;
-    outline-offset: 2px;
+    outline: 2px solid ${WARM};
+    outline-offset: 3px;
   }
 `;

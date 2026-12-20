@@ -3,7 +3,7 @@
    with `<Shot>`: a <picture> with a WebP srcSet and a JPEG fallback. */
 
 import styled from "styled-components";
-import { MONO } from "./primitives.jsx";
+import { MONO, frame } from "./primitives.jsx";
 
 export const Shot = ({ shot: s, alt, sizes, eager = false }) => (
   <picture>
@@ -17,7 +17,6 @@ export const Shot = ({ shot: s, alt, sizes, eager = false }) => (
       height={s.height}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      data-reveal
     />
   </picture>
 );
@@ -25,7 +24,7 @@ export const Shot = ({ shot: s, alt, sizes, eager = false }) => (
 /* Labelled placeholder for an asset Victor will drop in later. Replace each
    <Frame> with a <Shot> once the file exists. */
 export const Frame = ({ label, note, ratio = "16 / 9" }) => (
-  <FrameBox style={{ aspectRatio: ratio }} data-reveal>
+  <FrameBox style={{ aspectRatio: ratio }}>
     <FrameInner>
       <FrameLabel>{label}</FrameLabel>
       {note && <FrameNote>{note}</FrameNote>}
@@ -39,8 +38,7 @@ const ShotImg = styled.img`
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  border: 1px solid #e5e5e5;
+  ${frame}
   background: rgba(40, 40, 40, 0.025);
 `;
 

@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import figmaArchiveJpg1440 from "../../assets/case-studies/sujin/figma-archive-1440.jpg";
 import figmaArchiveWebp1440 from "../../assets/case-studies/sujin/figma-archive-1440.webp";
 import figmaArchiveJpg720 from "../../assets/case-studies/sujin/figma-archive-720.jpg";
@@ -19,10 +18,6 @@ import invitationJpg1440 from "../../assets/case-studies/sujin/live-invitation-1
 import invitationWebp1440 from "../../assets/case-studies/sujin/live-invitation-1440.webp";
 import invitationJpg720 from "../../assets/case-studies/sujin/live-invitation-720.jpg";
 import invitationWebp720 from "../../assets/case-studies/sujin/live-invitation-720.webp";
-import landingJpg1440 from "../../assets/case-studies/sujin/live-landing-1440.jpg";
-import landingWebp1440 from "../../assets/case-studies/sujin/live-landing-1440.webp";
-import landingJpg720 from "../../assets/case-studies/sujin/live-landing-720.jpg";
-import landingWebp720 from "../../assets/case-studies/sujin/live-landing-720.webp";
 import mExhibitionJpg390 from "../../assets/case-studies/sujin/live-mobile-exhibition-390.jpg";
 import mExhibitionWebp390 from "../../assets/case-studies/sujin/live-mobile-exhibition-390.webp";
 import mExhibitionJpg780 from "../../assets/case-studies/sujin/live-mobile-exhibition-780.jpg";
@@ -51,72 +46,37 @@ import {
 } from "../../data/caseStudiesMeta";
 import { LINKS } from "../../data/siteConfig";
 import {
-  Arrow,
-  B,
-  BACol,
-  BATag,
-  BackLink,
-  BeforeAfterGrid,
   Breadcrumb,
-  Bullet,
-  Bullets,
-  CTAActions,
-  CTABand,
-  CTAText,
-  CTATitle,
-  Caption,
-  ChangeItem,
-  ChangeKey,
-  ChangeList,
   Clip,
   Container,
-  CraftLine,
-  DefItem,
-  DefList,
-  DefTerm,
-  DefText,
-  Dot,
-  Figure,
-  FigureBlock,
   FigureWide,
-  FlowBoard,
   Hero,
-  HeroBody,
   HeroFigure,
-  HeroSideFigure,
   Lede,
   P,
   Page,
-  PrimaryLink,
   Prose,
   Quote,
   QuoteBy,
   QuoteText,
   RelatedWork,
-  ReflectGrid,
-  ReflectHead,
-  RoleLine,
   SIZES,
   SecHead,
-  SecNum,
   SecTitle,
   Section,
   Shot,
-  StackRow,
-  StatBand,
-  StatLabel,
-  StatTile,
-  StatValue,
   Title,
   TitleSub,
+  WallLabel,
   caseStudySchemas,
-  createSectionNumber,
   shot,
   useReveal,
 } from "../case-study";
 import { ConsentBanner } from "../common/ConsentBanner.jsx";
 import { Contact } from "../common/Contact.jsx";
 import { SEO } from "../common/SEO.jsx";
+import styled from "styled-components";
+import { Link } from "react-router-dom";
 
 const canonical = `${LINKS.site}/work/sujin-kim`;
 // Titles, descriptions and dates live in the shared registry so this page,
@@ -125,18 +85,6 @@ const meta = getCaseStudyMeta("sujin-kim");
 const ogImage = caseStudyOgImage("sujin-kim");
 
 const SHOTS = {
-  landing: shot({
-    webp: [
-      [landingWebp720, 720],
-      [landingWebp1440, 1440],
-    ],
-    jpg: [
-      [landingJpg720, 720],
-      [landingJpg1440, 1440],
-    ],
-    width: 1440,
-    height: 900,
-  }),
   timeline: shot({
     webp: [
       [timelineWebp720, 720],
@@ -262,53 +210,21 @@ const SHOTS = {
   }),
 };
 
-const SCREENS = [
+const PHONES = [
   {
-    id: "entrance",
     name: "Entrance",
-    note: "The foyer",
     shot: SHOTS.mobileLanding,
     alt: "The landing page on a phone: A curated archive of Design and Perspective set in a large editorial serif, black on bone white, with Curated by Sujin Kim on a rule and a Scroll to begin prompt",
   },
   {
-    id: "archive",
     name: "Archive",
-    note: "One year per scroll",
     shot: SHOTS.mobileTimeline,
     alt: "A career chapter on a phone: the year 2023 set large in an editorial serif above ADsologist, Marketing Agency Toronto Canada, the title UIUX Graphic Designer, a paragraph of description and a list of five disciplines, white on near black",
   },
   {
-    id: "exhibition",
     name: "Exhibition",
-    note: "The gallery floor",
     shot: SHOTS.mobileExhibition,
     alt: "The project grid on a phone: a photograph of red and white takeaway packaging above the title Logo Design, the year 2025, the tools used and a short description, with the next project beginning below",
-  },
-];
-
-const VIEWS = [{ id: "mobile", label: "The three rooms" }];
-
-const stack = [
-  "React 19",
-  "Vite 6",
-  "styled-components 6",
-  "Lenis",
-  "Canvas 2D",
-  "Adobe Typekit",
-];
-
-const buildHighlights = [
-  {
-    term: "The hero is not text",
-    text: "The word is painted to a canvas once, read back with getImageData, and every pixel above alpha 50 becomes a particle with its own size and its own sensitivity to the cursor. Inside a 100px radius they are pushed away along the vector from the mouse, so the word does not shift, it shreds. Two layers crossfade, which keeps the typography sharp at rest and only pays for particles while someone is touching it.",
-  },
-  {
-    term: "Scroll read as intent, not distance",
-    text: "The page never scrolls: it is overflow hidden throughout, with a hidden element giving Lenis something to measure and each chapter moved on a transform. Four input sources feed one index, behind a 1000ms lockout and a velocity floor, so one flick of a trackpad advances exactly one year rather than three.",
-  },
-  {
-    term: "An archive the client can extend",
-    text: "The twelve chapters are not twelve components. They are derived at module scope from one keyed data file, which splits composite keys so a single year can hold several pages and branches when several things happened at once. The file documents the contract in its own comment, so adding a year is duplicating an object.",
   },
 ];
 
@@ -332,14 +248,13 @@ const structuredData = caseStudySchemas({
   },
 });
 
+/* The study is told as a walk through Sujin's own rooms (Entrance, Archive,
+   Exhibition, Invitation), because that metaphor is the site's architecture. */
 export const SujinCaseStudyPage = ({ onOpenTerms }) => {
-  const rootRef = useRef(null);
-  useReveal(rootRef);
-
-  const num = createSectionNumber();
+  useReveal();
 
   return (
-    <Page ref={rootRef}>
+    <Page>
       <SEO
         title={meta.title}
         description={meta.description}
@@ -353,366 +268,236 @@ export const SujinCaseStudyPage = ({ onOpenTerms }) => {
       <Container>
         <Breadcrumb current="Sujin Kim" />
 
-        {/* ── Hero ── */}
         <Hero as="header">
           <Title>
-            Sujin Kim<Dot>.</Dot>
+            Sujin Kim
             <TitleSub>
-              React 19 portfolio website for a graphic designer
+              React 19 portfolio website for a graphic designer, hung like an
+              exhibition
             </TitleSub>
           </Title>
-          <RoleLine>
-            Figma to React build · 2025
-          </RoleLine>
-          <HeroBody>
-            <div>
-              <Lede>
-                Sujin is a UI/UX, branding and graphic designer, so the brief was
-                less &ldquo;show my work&rdquo; than &ldquo;the site is a piece
-                of work&rdquo;. She designed it as a gallery: three rooms rather
-                than pages, and a career you walk through rather than read. I
-                built it.
-              </Lede>
-              <P>
-                That framing decides the engineering. A gallery has no address
-                bar and no scrollbar, so the site has neither: one URL, a state
-                machine, and scroll treated as a step rather than a distance. The
-                work was making an interface that behaves like a place while
-                staying something its owner can still add a year to.
-              </P>
-            </div>
-            <HeroSideFigure>
-              <Shot
-                shot={SHOTS.invitation}
-                sizes={SIZES.side}
-                alt="The contact page: two cards dropped at slight opposing angles on a near black ground, a dark form card headed Name with phone, email and note fields above a Send Note button, and a bone white card behind it carrying Leave a Note in an oval"
-              />
-              <Caption>
-                The third room. Two cards land at a resting tilt, as though
-                dropped on a desk.
-              </Caption>
-            </HeroSideFigure>
-          </HeroBody>
+          <Lede>
+            Sujin is a UI/UX, branding and graphic designer in Toronto. She
+            designed her portfolio as a gallery, three rooms and a career you
+            walk through, and asked me to build it in React. This is a walk
+            through those rooms, and what it took to make each one behave like
+            a place.
+          </Lede>
         </Hero>
 
         <HeroFigure>
-          <Shot
-            shot={SHOTS.landing}
-            sizes={SIZES.full}
-            alt="The landing page: A curated archive of, then Design and Perspective set very large in an editorial serif, black on bone white, with Curated by Sujin Kim on a rule between them and a Click here or Scroll to begin prompt at the right"
-            eager
+          <Clip
+            src={clipMp4}
+            poster={clipPoster}
+            width={1200}
+            height={750}
+            label="A recording of the site being used: the cursor scatters the word Perspective into particles, a rule collapses and hands over to the career archive, two chapters advance a year at a time, then the exhibition opens, its category image splits apart on hover to reveal a definition card, and a project detail page assembles itself as it scrolls"
           />
-          <Caption>
-            The entrance. At rest the word is real text; the moment a cursor
-            enters it, it is roughly 90,000 particles.
-          </Caption>
+          <WallLabel title="Walking the rooms" medium="Screen recording, 22 seconds">
+            The entrance comes apart, a rule wipes into the archive, two years
+            pass a scroll at a time, and the exhibition splits open.
+          </WallLabel>
         </HeroFigure>
 
-        {/* ── Outcomes ── */}
-        <Section data-reveal>
+        {/* ── Entrance ── */}
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
-            <SecTitle>Outcomes</SecTitle>
-          </SecHead>
-          <StatBand>
-            <StatTile>
-              <StatValue>3 rooms</StatValue>
-              <StatLabel>
-                Entrance, Exhibition and Invitation, reached without a router and
-                without a single route
-              </StatLabel>
-            </StatTile>
-            <StatTile>
-              <StatValue>12</StatValue>
-              <StatLabel>
-                Chapters of career history, all derived from one data file rather
-                than built by hand
-              </StatLabel>
-            </StatTile>
-            <StatTile>
-              <StatValue>~90k</StatValue>
-              <StatLabel>
-                Particles sampled from the pixels of one word, at 60fps, under
-                the cursor
-              </StatLabel>
-            </StatTile>
-          </StatBand>
-        </Section>
-
-        {/* ── From Figma to build ── */}
-        <Section data-reveal>
-          <SecHead>
-            <SecNum>{num()}</SecNum>
-            <SecTitle>From Figma to build</SecTitle>
+            <SecTitle>The Entrance</SecTitle>
           </SecHead>
           <Prose>
             <P>
-              What arrived was unusually complete: a designer&apos;s file, drawn
-              to the pixel, with the type and spacing already decided. What it
-              could not describe is the part that matters most here, because a
-              static frame has no way to say{" "}
-              <B>how long a transition takes or what a scroll means</B>. The
-              archive was handed over as one continuous column. The build had to
-              turn it into somewhere you move through.
+              At rest the word on the landing page is real text. When a cursor
+              enters it, it becomes roughly 90,000 particles sampled from her
+              own display typeface.
+            </P>
+            <P>
+              The word is painted to a canvas once and read back pixel by pixel.
+              Anything above alpha 50 becomes a particle with its own size and
+              its own sensitivity to the cursor; within 100px, they are pushed
+              away along the line from the mouse. Two layers crossfade, so the
+              typography stays crisp when nobody is near it, and the particles
+              only cost anything while someone is touching them.
             </P>
           </Prose>
-          <BeforeAfterGrid>
-            <BACol>
-              <BATag>The Figma</BATag>
-              <Figure>
-                <Shot
-                  shot={SHOTS.figmaArchive}
-                  sizes={SIZES.before}
-                  alt="The career archive as a single Figma frame: year blocks for 2024, 2023 and 2022 stacked one under another down a tall dark column, each with a large serif year, an employer, a job title and a description"
-                />
-                <Caption>
-                  The archive as delivered: one column, 6,235 pixels tall, every
-                  year stacked. This is the top of it.
-                </Caption>
-              </Figure>
-              <Figure>
-                <Shot
-                  shot={SHOTS.figmaExhibition}
-                  sizes={SIZES.before}
-                  alt="The exhibition page in Figma: the three-item navigation, five filter pills with ALL filled in white, a search field reading Type to dig through the archive, and the Korean logotype palbangmiin below"
-                />
-                <Caption>
-                  The exhibition, with a search field above the archive and
-                  twelve project slots waiting to be filled.
-                </Caption>
-              </Figure>
-            </BACol>
-            <BACol>
-              <BATag $after>The build</BATag>
-              <Figure>
-                <Shot
-                  shot={SHOTS.timeline}
-                  sizes={SIZES.before}
-                  alt="One chapter of the built archive filling the viewport: 2023 set large with 2022 beneath it, the ADsologist entry beside them, and a year rail from 1991 to 2025 along the bottom with a warm glow falling from the active dot"
-                />
-                <Caption>
-                  One chapter, one screenful, one scroll. The rail along the
-                  bottom is the part the column could not have: a sense of where
-                  you are in a career.
-                </Caption>
-              </Figure>
-              <Figure>
-                <Shot
-                  shot={SHOTS.exhibition}
-                  sizes={SIZES.before}
-                  alt="The built exhibition page: the same navigation and five filter pills, with the Korean logotype palbangmiin large and white below them and the first row of project cards beginning at the foot of the screen"
-                />
-                <Caption>
-                  The same page built, with the search field dropped and the
-                  logotype turned into something that opens.
-                </Caption>
-              </Figure>
-            </BACol>
-          </BeforeAfterGrid>
-          <ChangeList aria-label="What changed between the design and the build">
-            <ChangeItem>
-              <ChangeKey>The archive:</ChangeKey> one continuous column{" "}
-              <Arrow aria-hidden="true">→</Arrow> twelve full-screen chapters,
-              generated from a data file, with a year rail to navigate them
-            </ChangeItem>
-            <ChangeItem>
-              <ChangeKey>Finding work:</ChangeKey> a search field and five
-              category filters <Arrow aria-hidden="true">→</Arrow> the filters
-              alone, since six projects across five categories is a list to
-              browse rather than a corpus to query
-            </ChangeItem>
-            <ChangeItem>
-              <ChangeKey>The category image:</ChangeKey> a static logotype{" "}
-              <Arrow aria-hidden="true">→</Arrow> two halves that slide apart on
-              hover to expose a dictionary entry underneath
-            </ChangeItem>
-          </ChangeList>
         </Section>
 
-        {/* ── The solution ── */}
-        <Section data-reveal>
+        {/* ── Archive ── */}
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
-            <SecTitle>Building it in React 19</SecTitle>
+            <SecTitle>The Archive</SecTitle>
           </SecHead>
           <Prose>
             <P>
-              None of this photographs. A screenshot of the hero is a word, and a
-              screenshot of the archive is a page: the whole argument of the site
-              is what happens between two of them. So the clip below is the
-              honest version of the build.
+              In Figma her career was one column, 6,235 pixels tall, every year
+              stacked under the last. A static frame can&apos;t say what a
+              scroll means, so that was the build&apos;s job: twelve chapters,
+              one per screen, with a year rail along the bottom so you always
+              know where you are.
+            </P>
+            <P>
+              The page never really scrolls. It is overflow hidden, with Lenis
+              measuring a hidden element and each chapter moved on a transform.
+              Wheel, touch, keys and the rail feed a single index behind a
+              1000ms lockout, so one flick of a trackpad moves exactly one year.
+              The chapters come from one data file; adding a year is copying an
+              object.
             </P>
           </Prose>
+          <Diptych>
+            <figure>
+              <Shot
+                shot={SHOTS.figmaArchive}
+                sizes="(max-width: 768px) 100vw, 480px"
+                alt="The career archive as a single Figma frame: year blocks for 2024, 2023 and 2022 stacked one under another down a tall dark column, each with a large serif year, an employer, a job title and a description"
+              />
+              <WallLabel title="The archive, as drawn" medium="Figma, by Sujin Kim">
+                The top of one 6,235px column.
+              </WallLabel>
+            </figure>
+            <Low>
+              <Shot
+                shot={SHOTS.timeline}
+                sizes="(max-width: 768px) 100vw, 600px"
+                alt="One chapter of the built archive filling the viewport: 2023 set large with 2022 beneath it, the ADsologist entry beside them, and a year rail from 1991 to 2025 along the bottom with a warm glow falling from the active dot"
+              />
+              <WallLabel title="The archive, as built" medium="React 19 and Lenis">
+                One year per screen. A warm glow falls from the active year
+                onto the rail.
+              </WallLabel>
+            </Low>
+          </Diptych>
+        </Section>
+
+        {/* ── Exhibition ── */}
+        <Section>
+          <SecHead>
+            <SecTitle>The Exhibition</SecTitle>
+          </SecHead>
+          <Prose>
+            <P>
+              Her design put a search field above the work. With six projects
+              in five categories that is a room to browse, not a database to
+              query, so search went and the filters stayed. They run on tags,
+              so a logo can hang under Branding and Graphic at once. The
+              logotype over the room became two halves that slide apart to show
+              a dictionary entry.
+            </P>
+          </Prose>
+          <Diptych $flip>
+            <figure>
+              <Shot
+                shot={SHOTS.figmaExhibition}
+                sizes="(max-width: 768px) 100vw, 480px"
+                alt="The exhibition page in Figma: the three-item navigation, five filter pills with ALL filled in white, a search field reading Type to dig through the archive, and the Korean logotype palbangmiin below"
+              />
+              <WallLabel title="The exhibition, as drawn" medium="Figma, by Sujin Kim" />
+            </figure>
+            <Low>
+              <Shot
+                shot={SHOTS.exhibition}
+                sizes="(max-width: 768px) 100vw, 600px"
+                alt="The built exhibition page: the same navigation and five filter pills, with the Korean logotype palbangmiin large and white below them and the first row of project cards beginning at the foot of the screen"
+              />
+              <WallLabel title="The exhibition, as built" medium="React 19">
+                No search; a logotype that opens.
+              </WallLabel>
+            </Low>
+          </Diptych>
           <FigureWide>
-            <Clip
-              src={clipMp4}
-              poster={clipPoster}
-              width={1200}
-              height={750}
-              label="A recording of the site being used: the cursor scatters the word Perspective into particles, a rule collapses and hands over to the career archive, two chapters advance a year at a time, then the exhibition opens, its category image splits apart on hover to reveal a definition card, and a project detail page assembles itself as it scrolls"
-            />
-            <Caption>
-              The site being used end to end: the hero shredding under the
-              cursor, the line wipe out of the entrance, a year per scroll, and
-              the exhibition splitting open.
-            </Caption>
-          </FigureWide>
-          <FigureWide>
-            <FlowBoard
-              title="Sujin Kim / the three rooms"
-              idPrefix="sujin"
-              views={VIEWS}
-              screens={SCREENS}
-              renderScreen={(screen) => (
-                <Shot shot={screen.shot} sizes={SIZES.board} alt={screen.alt} />
-              )}
-              caption="Arrive in the foyer, walk the archive one year at a time, then reach the gallery floor. The museum language is not decoration: it is the information architecture, and the copy carries it through."
-            />
-          </FigureWide>
-          <FigureBlock>
             <Shot
               shot={SHOTS.grid}
               sizes={SIZES.full}
               alt="The project grid: four large project photographs in two columns, each captioned with its title, year, the tools used and a short description in white on near black"
             />
-            <Caption>
-              The gallery floor. Filtering runs on tags rather than a single
-              category, so a logo project can sit under both Branding and
-              Graphic.
-            </Caption>
-          </FigureBlock>
-          <FigureBlock>
+            <WallLabel title="The gallery floor" medium="Six projects, five categories" />
+          </FigureWide>
+          <FigureWide>
             <Shot
               shot={SHOTS.detail}
               sizes={SIZES.full}
               alt="A project detail page: a full-width photograph of yellow supplement packaging on a blue and cream ground, under a Back to Exhibition button and the site navigation"
             />
-            <Caption>
-              Each block of a project page has its own entrance, fired by an
-              observer as it comes into view, so the page assembles rather than
-              simply appearing.
-            </Caption>
-          </FigureBlock>
-          <DefList>
-            {buildHighlights.map((h) => (
-              <DefItem key={h.term}>
-                <DefTerm>{h.term}</DefTerm>
-                <DefText>{h.text}</DefText>
-              </DefItem>
+            <WallLabel title="A project page" medium="React 19, IntersectionObserver">
+              Each block has its own entrance, fired as it comes into view, so
+              the page assembles rather than simply appearing.
+            </WallLabel>
+          </FigureWide>
+          <Phones>
+            {PHONES.map((p) => (
+              <figure key={p.name}>
+                <Shot shot={p.shot} sizes="(max-width: 768px) 70vw, 300px" alt={p.alt} />
+                <WallLabel title={p.name} medium="On a phone" />
+              </figure>
             ))}
-          </DefList>
-          <CraftLine>
-            Also in the build: a nav that scrambles its letters through five
-            randomised phases before resolving, a warm glow that falls from the
-            active year onto the rail below it, seven photographs of the
-            client&apos;s dog wired up as cursors, and an explicit filename to
-            import map so the data files can stay plain strings while Vite still
-            gets imports it can fingerprint.
-          </CraftLine>
-          <StackRow items={stack} />
+          </Phones>
         </Section>
 
-        {/* ── Results ── */}
-        <Section data-reveal>
+        {/* ── Invitation ── */}
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
-            <SecTitle>Results</SecTitle>
+            <SecTitle>The Invitation</SecTitle>
           </SecHead>
-          <Bullets>
-            <Bullet>
-              <B>The metaphor survived the build</B>: Entrance, Exhibition and
-              Invitation are the actual architecture, not section headings, and
-              the copy stays in the same voice all the way down to the archive
-              calling itself a chronicle.
-            </Bullet>
-            <Bullet>
-              <B>The hero is hers, not an effect</B>: the particles are sampled
-              from the letterforms of her chosen display face, so what scatters
-              is the typography rather than a generic field laid over it.
-            </Bullet>
-            <Bullet>
-              <B>She can extend it without me</B>: a new year in the archive is a
-              duplicated object in one data file, which is why the twelve
-              chapters are generated rather than drawn.
-            </Bullet>
-          </Bullets>
+          <Prose>
+            <P>
+              The last room is a note left on a desk: two cards dropped at a
+              slight angle. And somewhere along the way, seven photographs of
+              her dog became cursors.
+            </P>
+          </Prose>
+          <Narrow>
+            <Shot
+              shot={SHOTS.invitation}
+              sizes="(max-width: 768px) 100vw, 640px"
+              alt="The contact page: two cards dropped at slight opposing angles on a near black ground, a dark form card headed Name with phone, email and note fields above a Send Note button, and a bone white card behind it carrying Leave a Note in an oval"
+            />
+            <WallLabel title="The Invitation" medium="React 19, 2025" />
+          </Narrow>
           <Quote>
             <QuoteText>
-              “Victor is absolutely amazing developer to work with. He is very
-              responsible professional, and his kind advice will make your
-              project even better. Attentive, caring, professional person to work
-              with. Will definitely work with him again.”
+              &ldquo;Victor is absolutely amazing developer to work with. He is
+              very responsible, professional, and his kind advice will make
+              your project even better.&rdquo;
             </QuoteText>
-            <QuoteBy>Sujin Kim, via Upwork</QuoteBy>
+            <QuoteBy>
+              Sujin Kim, in the visitors&rsquo; book (
+              <a href={LINKS.upwork} target="_blank" rel="noopener noreferrer">
+                Upwork
+              </a>
+              )
+            </QuoteBy>
           </Quote>
         </Section>
 
-        {/* ── Reflection ── */}
-        <Section data-reveal>
+        {/* ── After closing ── */}
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
-            <SecTitle>Reflection</SecTitle>
+            <SecTitle>After closing</SecTitle>
           </SecHead>
-          <ReflectGrid>
-            <div>
-              <ReflectHead>What worked</ReflectHead>
-              <Bullets>
-                <Bullet>
-                  <B>Two layers instead of one</B>: keeping real text at rest and
-                  only crossfading to particles on contact meant the hero could
-                  be both crisp typography and a physical effect, without paying
-                  for 90,000 particles while nobody is there.
-                </Bullet>
-                <Bullet>
-                  <B>Deriving the archive rather than drawing it</B>: twelve
-                  chapters from one keyed file was more work up front than twelve
-                  components, and it is the only reason the site is still hers to
-                  edit.
-                </Bullet>
-              </Bullets>
-            </div>
-            <div>
-              <ReflectHead>What I&apos;d improve</ReflectHead>
-              <Bullets>
-                <Bullet>
-                  <B>No reduced-motion path</B>: on a site this motion-dependent
-                  that is the first thing I would fix. The particles, the
-                  chapter transitions and the entrance animations all run
-                  regardless of what the visitor has asked their system for.
-                </Bullet>
-                <Bullet>
-                  <B>Nothing is linkable</B>: no router means no URL for a
-                  project or a year, so a visitor cannot send anyone a specific
-                  piece of work. It is a defensible trade for one continuous
-                  canvas, but it is a real cost and I would want it priced
-                  openly next time.
-                </Bullet>
-              </Bullets>
-            </div>
-          </ReflectGrid>
+          <Prose>
+            <P>
+              Keeping real text at rest and only switching to particles on
+              contact is what let the entrance be both good typography and a
+              physical effect. Generating the archive from data was slower up
+              front, and it is the only reason the site is still hers to edit.
+            </P>
+            <P>
+              What I&apos;d change: there is no reduced-motion path, which on a
+              site this animated is the first fix. And nothing is linkable;
+              without a router there is no URL for a project or a year. It
+              suited the single canvas, but next time I&apos;d put that cost on
+              the table at the start.
+            </P>
+            <P>
+              Have a design that only makes sense in motion?{" "}
+              <a href={LINKS.calendly} target="_blank" rel="noopener noreferrer">
+                Book a call
+              </a>
+              , or <Link to="/work">see the rest of the work</Link>.
+            </P>
+          </Prose>
         </Section>
 
-        {/* ── More work ── */}
         <RelatedWork slug="sujin-kim" />
-
-        {/* ── CTA ── */}
-        <CTABand data-reveal>
-          <CTATitle>Need something similar?</CTATitle>
-          <CTAText>
-            If you have a design that only makes sense in motion, the interesting
-            work is deciding what the transitions mean. Happy to talk it through.
-          </CTAText>
-          <CTAActions>
-            <PrimaryLink
-              href={LINKS.calendly}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book a call ↗
-            </PrimaryLink>
-          </CTAActions>
-          <BackLink to="/work">← Back to all work</BackLink>
-        </CTABand>
       </Container>
 
       <ConsentBanner onOpenTerms={onOpenTerms} />
@@ -720,3 +505,47 @@ export const SujinCaseStudyPage = ({ onOpenTerms }) => {
     </Page>
   );
 };
+
+// ─── Figures unique to this study ─────────────────────────────────────────────
+
+/* Figma and build hung side by side, the build set lower and larger, as two
+   pieces on a wall rather than a before/after table. */
+const Diptych = styled.div`
+  display: grid;
+  grid-template-columns: ${(p) => (p.$flip ? "1fr 1.25fr" : "0.8fr 1.25fr")};
+  gap: 3rem;
+  align-items: start;
+  margin-top: 3rem;
+  figure {
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`;
+const Low = styled.figure`
+  margin-top: 6rem !important;
+  @media (max-width: 768px) {
+    margin-top: 0 !important;
+  }
+`;
+
+const Phones = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 900px;
+  margin: 4rem auto 0;
+  figure {
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+  }
+`;
+
+const Narrow = styled.figure`
+  max-width: 640px;
+  margin: 3rem auto 0;
+`;

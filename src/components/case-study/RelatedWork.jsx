@@ -4,7 +4,7 @@ import {
   caseStudyPath,
   otherCaseStudies,
 } from "../../data/caseStudiesMeta";
-import { MONO } from "./primitives.jsx";
+import { DIM, DISPLAY, INK, RULE, TEXT, WARM } from "./primitives.jsx";
 
 /* Sibling links at the foot of every case study. Without these the four study
    pages never pointed at each other: a reader who liked one had no route to the
@@ -17,7 +17,7 @@ export const RelatedWork = ({ slug }) => {
   if (!others.length) return null;
 
   return (
-    <Wrap data-reveal aria-labelledby="more-work">
+    <Wrap aria-labelledby="more-work">
       <Head id="more-work">More work</Head>
       <Grid>
         {others.map((study) => (
@@ -27,111 +27,98 @@ export const RelatedWork = ({ slug }) => {
             </CardTag>
             <CardTitle>{study.cardTitle}</CardTitle>
             <CardIntro>{study.cardIntro}</CardIntro>
-            <CardSpacer />
-            <CardMore aria-hidden="true">Read the case study →</CardMore>
           </Card>
         ))}
       </Grid>
-      <AllLink to="/work">See all work →</AllLink>
+      <AllLink to="/work">See all work</AllLink>
     </Wrap>
   );
 };
 
+/* Same layout as a study section: heading left, the list on the right. Each
+   study is a ruled entry rather than a card. */
 const Wrap = styled.section`
-  margin: 3.5rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  column-gap: 3rem;
+  align-items: start;
+  padding-top: 5rem;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    padding-top: 3.5rem;
+  }
 `;
 
 const Head = styled.h2`
-  font-family: ${MONO};
-  font-size: 12px;
+  font-family: ${DISPLAY};
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #888;
-  margin: 0 0 1.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: ${INK};
+  margin: 0 0 1.5rem;
 `;
 
 const Grid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid ${RULE};
 `;
 
 const Card = styled(Link)`
-  /* Column + auto margin on the footer keeps "Read the case study" on one
-     baseline across cards whose intros run to different lengths. */
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  background: #fffefa;
+  padding: 1.25rem 0 1.4rem;
+  border-bottom: 1px solid ${RULE};
   text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-  &:hover {
-    border-color: #ff3863;
-    transform: translateY(-2px);
+  &:hover h3 {
+    color: ${WARM};
   }
   &:focus-visible {
-    outline: 2px solid #ff3863;
-    outline-offset: 2px;
+    outline: 2px solid ${WARM};
+    outline-offset: 3px;
   }
 `;
 
 const CardTag = styled.span`
   display: block;
-  font-family: ${MONO};
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ff3863;
-  margin-bottom: 0.6rem;
+  font-size: 14px;
+  color: ${DIM};
+  margin-bottom: 0.35rem;
 `;
 
 const CardTitle = styled.h3`
-  font-size: 18px;
-  font-weight: 800;
-  /* Reset the global display-heading tracking (h3 is -1px). */
-  letter-spacing: -0.2px;
-  color: #282828;
-  margin: 0 0 0.5rem;
+  font-family: ${DISPLAY};
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.25;
+  color: ${INK};
+  margin: 0 0 0.4rem;
+  transition: color 0.2s ease;
 `;
 
 const CardIntro = styled.p`
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: #555;
-  margin: 0 0 1rem;
-`;
-
-const CardSpacer = styled.span`
-  flex: 1;
-`;
-
-const CardMore = styled.span`
-  font-family: ${MONO};
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #282828;
+  font-size: 16px;
+  line-height: 1.6;
+  color: ${TEXT};
+  margin: 0;
+  max-width: 60ch;
 `;
 
 const AllLink = styled(Link)`
+  grid-column: 2;
   display: inline-block;
   margin-top: 1.5rem;
-  font-family: ${MONO};
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #282828;
+  font-size: 15px;
+  color: ${INK};
+  text-decoration: underline;
+  text-decoration-color: ${WARM};
+  text-underline-offset: 4px;
   &:hover {
-    color: #ff3863;
+    color: ${WARM};
+  }
+  @media (max-width: 768px) {
+    grid-column: 1;
   }
 `;

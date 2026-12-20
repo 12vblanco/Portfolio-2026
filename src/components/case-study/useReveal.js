@@ -1,34 +1,11 @@
-/* Scroll reveal shared by every case-study page: anything marked [data-reveal]
-   rises into place once, and not at all when the visitor asks for less motion. */
+/* Shared by every case-study page. The gallery design has no scroll-reveal
+   animation: work is hung, not flown in. The hook keeps the one job that still
+   matters, starting each study at the top of the page. */
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect } from "react";
-import { prefersReducedMotion } from "../../utils/motion";
 
-gsap.registerPlugin(ScrollTrigger);
-
-export const useReveal = (rootRef) => {
+export const useReveal = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray("[data-reveal]").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          },
-        );
-      });
-    }, rootRef);
-
-    return () => ctx.revert();
-  }, [rootRef]);
+  }, []);
 };

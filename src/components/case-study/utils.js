@@ -17,7 +17,7 @@ export const shot = ({ webp, jpg, width, height }) => ({
    Pages pass one of these to <Shot sizes>. */
 export const SIZES = {
   // Full content width.
-  full: "(max-width: 968px) 100vw, min(80vw, 1080px)",
+  full: "(max-width: 768px) 100vw, min(86vw, 1180px)",
   // The hero's side figure.
   side: "(max-width: 768px) calc(100vw - 4rem), 400px",
   // The before column of a before/after row running 1.3fr to 1fr.
@@ -26,12 +26,4 @@ export const SIZES = {
   phone: "(max-width: 700px) min(calc(100vw - 4rem), 360px), 450px",
   // One cell of a three-up flow board.
   board: "(max-width: 700px) calc(100vw - 4rem), 300px",
-};
-
-/* Sections number themselves, so reordering or dropping one never leaves a gap.
-   Call once per render (inside the component body) and use the result in each
-   <SecNum>. */
-export const createSectionNumber = () => {
-  let n = 0;
-  return () => String(++n).padStart(2, "0");
 };

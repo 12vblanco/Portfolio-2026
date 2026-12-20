@@ -58,7 +58,6 @@ import {
   DefList,
   DefTerm,
   DefText,
-  Dot,
   Figure,
   FigureBlock,
   FigureWide,
@@ -84,7 +83,6 @@ import {
   RoleLine,
   SIZES,
   SecHead,
-  SecNum,
   SecTitle,
   Section,
   Shot,
@@ -97,7 +95,6 @@ import {
   Title,
   TitleSub,
   caseStudySchemas,
-  createSectionNumber,
   shot,
   useReveal,
 } from "../case-study";
@@ -265,7 +262,6 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
   const rootRef = useRef(null);
   useReveal(rootRef);
 
-  const num = createSectionNumber();
 
   return (
     <Page ref={rootRef}>
@@ -285,7 +281,7 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
         {/* ── Hero ── */}
         <Hero as="header">
           <Title>
-            L.M. Douglas<Dot>.</Dot>
+            L.M. Douglas
             <TitleSub>
               Vue 3 author platform design &amp; build for a fantasy saga
             </TitleSub>
@@ -354,9 +350,8 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
         </HeroFigure>
 
         {/* ── Outcomes ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Outcomes</SecTitle>
           </SecHead>
           <StatBand>
@@ -381,9 +376,8 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── How it evolved ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>How it evolved</SecTitle>
           </SecHead>
           <Prose>
@@ -458,9 +452,8 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── The solution ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>The Vue 3 build</SecTitle>
           </SecHead>
           <Prose>
@@ -518,9 +511,8 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── Results & the client's words ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Results &amp; the client's words</SecTitle>
           </SecHead>
           <Bullets>
@@ -553,9 +545,8 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── Reflection ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Reflection</SecTitle>
           </SecHead>
           <ReflectGrid>
@@ -592,7 +583,7 @@ export const LMDouglasCaseStudyPage = ({ onOpenTerms }) => {
         <RelatedWork slug="lm-douglas" />
 
         {/* ── CTA ── */}
-        <CTABand data-reveal>
+        <CTABand>
           <CTATitle>Need something similar?</CTATitle>
           <CTAText>
             See the live site, read the code, or get in touch about a project.

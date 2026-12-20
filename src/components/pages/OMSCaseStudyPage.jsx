@@ -16,8 +16,6 @@ import hiwHeroWebp1440 from "../../assets/case-studies/oms/live-hiw-hero-1440.we
 import hiwHeroJpg720 from "../../assets/case-studies/oms/live-hiw-hero-720.jpg";
 import hiwHeroWebp720 from "../../assets/case-studies/oms/live-hiw-hero-720.webp";
 import liveFoldJpg1440 from "../../assets/case-studies/oms/live-home-fold-1440.jpg";
-import logoJpg800 from "../../assets/case-studies/oms/logo-800.jpg";
-import logoWebp800 from "../../assets/case-studies/oms/logo-800.webp";
 import liveFoldWebp1440 from "../../assets/case-studies/oms/live-home-fold-1440.webp";
 import liveFoldJpg720 from "../../assets/case-studies/oms/live-home-fold-720.jpg";
 import liveFoldWebp720 from "../../assets/case-studies/oms/live-home-fold-720.webp";
@@ -33,10 +31,9 @@ import mHomeJpg1020 from "../../assets/case-studies/oms/live-mobile-home-1020.jp
 import mHomeWebp1020 from "../../assets/case-studies/oms/live-mobile-home-1020.webp";
 import mHomeJpg510 from "../../assets/case-studies/oms/live-mobile-home-510.jpg";
 import mHomeWebp510 from "../../assets/case-studies/oms/live-mobile-home-510.webp";
-import {
-  caseStudyOgImage,
-  getCaseStudyMeta,
-} from "../../data/caseStudiesMeta";
+import logoJpg800 from "../../assets/case-studies/oms/logo-800.jpg";
+import logoWebp800 from "../../assets/case-studies/oms/logo-800.webp";
+import { caseStudyOgImage, getCaseStudyMeta } from "../../data/caseStudiesMeta";
 import { LINKS } from "../../data/siteConfig";
 import {
   Arrow,
@@ -62,13 +59,13 @@ import {
   DefList,
   DefTerm,
   DefText,
-  Dot,
   Figure,
   FigureBlock,
   FigureWide,
   FlowBoard,
   GhostLink,
   Hero,
+  HeroActions,
   HeroBody,
   HeroFigure,
   HeroSideFigure,
@@ -81,13 +78,12 @@ import {
   Quote,
   QuoteBy,
   QuoteText,
-  RelatedWork,
   ReflectGrid,
   ReflectHead,
+  RelatedWork,
   RoleLine,
   SIZES,
   SecHead,
-  SecNum,
   SecTitle,
   Section,
   Shot,
@@ -99,7 +95,6 @@ import {
   Title,
   TitleSub,
   caseStudySchemas,
-  createSectionNumber,
   shot,
   useReveal,
 } from "../case-study";
@@ -305,8 +300,6 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
   const rootRef = useRef(null);
   useReveal(rootRef);
 
-  const num = createSectionNumber();
-
   return (
     <Page ref={rootRef}>
       <SEO
@@ -325,14 +318,12 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
         {/* ── Hero ── */}
         <Hero as="header">
           <Title>
-            Orders Made Simple<Dot>.</Dot>
+            Orders Made Simple
             <TitleSub>
               B2B SaaS marketing site redesign, hand-built in HubSpot
             </TitleSub>
           </Title>
-          <RoleLine>
-            Solo: design &amp; build · 2025 to 2026
-          </RoleLine>
+          <RoleLine>Solo: design &amp; build · 2025 to 2026</RoleLine>
           <HeroBody>
             <div>
               <Lede>
@@ -352,6 +343,15 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
                 Stephen to rebuild the site to adapt the old look and feel to a
                 modern design.
               </P>
+              <HeroActions>
+                <PrimaryLink
+                  href={SITE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit live site ↗
+                </PrimaryLink>
+              </HeroActions>
             </div>
             <HeroSideFigure>
               <Shot
@@ -382,9 +382,8 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
         </HeroFigure>
 
         {/* ── Outcomes ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Outcomes</SecTitle>
           </SecHead>
           <StatBand>
@@ -396,25 +395,24 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
               </StatLabel>
             </StatTile>
             <StatTile>
-              <StatValue>5 to 3</StatValue>
+              <StatValue>3</StatValue>
               <StatLabel>
                 Top-level nav items simplifying the navigation.
               </StatLabel>
             </StatTile>
             <StatTile>
-              <StatValue>2 yrs</StatValue>
+              <StatValue>2 </StatValue>
               <StatLabel>
-                On the team before the rebuild, so the original DNA was not
-                guesswork
+                Years as part of the team before the rebuild, so the original
+                DNA was not guesswork
               </StatLabel>
             </StatTile>
           </StatBand>
         </Section>
 
         {/* ── Before & after ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Before &amp; after</SecTitle>
           </SecHead>
           <Prose>
@@ -490,9 +488,8 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── The solution ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>The HubSpot rebuild</SecTitle>
           </SecHead>
           <Prose>
@@ -560,9 +557,8 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── Results ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Results</SecTitle>
           </SecHead>
           <Bullets>
@@ -594,9 +590,8 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── Reflection ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Reflection</SecTitle>
           </SecHead>
           <ReflectGrid>
@@ -639,7 +634,7 @@ export const OMSCaseStudyPage = ({ onOpenTerms }) => {
         <RelatedWork slug="orders-made-simple" />
 
         {/* ── CTA ── */}
-        <CTABand data-reveal>
+        <CTABand>
           <CTATitle>Need something similar?</CTATitle>
           <CTAText>
             If your site has drifted away from your brand, that is usually a

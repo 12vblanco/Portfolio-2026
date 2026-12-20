@@ -7,7 +7,7 @@
 
 import { useRef, useState } from "react";
 import styled from "styled-components";
-import { Caption, MONO } from "./primitives.jsx";
+import { Caption, DIM, INK, WARM, frame } from "./primitives.jsx";
 
 export const FlowBoard = ({
   title,
@@ -36,7 +36,7 @@ export const FlowBoard = ({
   const tabbed = views.length > 1;
 
   return (
-    <BoardWrap data-reveal>
+    <BoardWrap>
       <BoardBar>
         <BoardTitle>{title}</BoardTitle>
         {tabbed && (
@@ -88,75 +88,55 @@ export const FlowBoard = ({
   );
 };
 
-const BoardWrap = styled.div`
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fffefa;
-`;
+/* No board chrome: the screens hang in a row on the page itself, each with
+   a wall-label name and note, like a series on a gallery wall. */
+const BoardWrap = styled.div``;
 const BoardBar = styled.div`
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 0.85rem 1.1rem;
-  border-bottom: 1px solid #e5e5e5;
-  background: #fbfbf8;
+  margin-bottom: 1.5rem;
 `;
 const BoardTitle = styled.span`
-  font-family: ${MONO};
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #999;
+  font-size: 15px;
+  color: ${DIM};
 `;
 const TabList = styled.div`
   display: flex;
-  gap: 4px;
-  padding: 3px;
-  background: rgba(40, 40, 40, 0.05);
-  border-radius: 999px;
+  gap: 1.5rem;
 `;
 const Tab = styled.button`
-  font-family: ${MONO};
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 7px 14px 6px;
+  font-size: 15px;
+  padding: 0 0 2px;
   border: 0;
-  border-radius: 999px;
+  border-bottom: 1px solid ${(p) => (p.$active ? INK : "transparent")};
+  background: none;
   cursor: pointer;
-  transition: all 0.2s ease;
-  background: ${(p) => (p.$active ? "#282828" : "transparent")};
-  color: ${(p) => (p.$active ? "#fffefa" : "#777")};
+  color: ${(p) => (p.$active ? INK : DIM)};
   &:hover {
-    color: ${(p) => (p.$active ? "#fffefa" : "#ff3863")};
+    color: ${INK};
   }
   &:focus-visible {
-    outline: 2px solid #ff3863;
-    outline-offset: 2px;
+    outline: 2px solid ${WARM};
+    outline-offset: 3px;
   }
 `;
-/* The dotted canvas reads as a design-tool artboard without imitating one. */
 const BoardCanvas = styled.div`
   display: grid;
   grid-template-columns: repeat(${(p) => p.$count}, 1fr);
   align-items: start;
-  gap: 1.25rem;
-  padding: 2rem 1.5rem;
-  background-color: #f4f4f1;
-  background-image: radial-gradient(rgba(40, 40, 40, 0.09) 1px, transparent 1px);
-  background-size: 16px 16px;
+  gap: 3rem;
+  max-width: ${(p) => (p.$count <= 3 ? "900px" : "none")};
+  margin: 0 auto;
   &[hidden] {
     display: none;
   }
   @media (max-width: 700px) {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding: 1.5rem 1rem;
+    gap: 2.5rem;
+    max-width: 300px;
   }
 `;
 const BoardCell = styled.div`
@@ -165,12 +145,11 @@ const BoardCell = styled.div`
 /* The flow arrow sits in the gutter between frames, so it goes when they stack. */
 const Flow = styled.span`
   position: absolute;
-  left: -1.25rem;
+  left: -2rem;
   top: 46%;
-  width: 1.25rem;
+  width: 1rem;
   text-align: center;
-  color: #ff3863;
-  font-weight: 700;
+  color: ${DIM};
   font-size: 15px;
   @media (max-width: 700px) {
     display: none;
@@ -179,29 +158,26 @@ const Flow = styled.span`
 const BoardFrame = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
 `;
+/* Name and note come after the image, as a wall label would. */
 const FrameName = styled.span`
-  font-family: ${MONO};
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a8a8a;
+  order: 2;
+  margin-top: 0.9rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: ${INK};
 `;
 const FrameBody = styled.div`
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(40, 40, 40, 0.12);
+  order: 1;
+  ${frame}
   background: #fffefa;
   img {
-    border-radius: 0;
-    border: 0;
+    outline: 0;
   }
 `;
 const FrameNote = styled.span`
-  font-family: ${MONO};
-  font-size: 10px;
-  color: #9a9a9a;
+  order: 3;
+  font-size: 14px;
+  color: ${DIM};
   line-height: 1.5;
 `;

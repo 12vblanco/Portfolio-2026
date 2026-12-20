@@ -55,7 +55,6 @@ import {
   DefList,
   DefTerm,
   DefText,
-  Dot,
   Figure,
   FigureBlock,
   FigureWide,
@@ -80,7 +79,6 @@ import {
   ReflectHead,
   SIZES,
   SecHead,
-  SecNum,
   SecTitle,
   Section,
   Shot,
@@ -93,7 +91,6 @@ import {
   TitleSub,
   RoleLine,
   caseStudySchemas,
-  createSectionNumber,
   shot,
   useReveal,
 } from "../case-study";
@@ -290,7 +287,7 @@ const WIRE_FILL = {
   line: "#d2d2d2",
   strong: "#bfbfbf",
   rule: "#e0e0e0",
-  accent: "#ff3863",
+  accent: "#b07a3a",
 };
 
 const Wireframe = ({ screen, label }) => (
@@ -321,7 +318,7 @@ const Wireframe = ({ screen, label }) => (
             width={w}
             height={h}
             rx="6"
-            fill="#ff3863"
+            fill="#b07a3a"
             opacity="0.45"
           />
         );
@@ -439,7 +436,6 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
   const rootRef = useRef(null);
   useReveal(rootRef);
 
-  const num = createSectionNumber();
 
   return (
     <Page ref={rootRef}>
@@ -459,7 +455,7 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
         {/* ── Hero ── */}
         <Hero as="header">
           <Title>
-            The Orchard Bar<Dot>.</Dot>
+            The Orchard Bar
             <TitleSub>
               React website design &amp; build for an Edinburgh restaurant
             </TitleSub>
@@ -523,9 +519,8 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
         </HeroFigure>
 
         {/* ── Outcomes ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Outcomes</SecTitle>
           </SecHead>
           <StatBand>
@@ -545,9 +540,8 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── Before & after ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Before &amp; after</SecTitle>
           </SecHead>
           <Prose>
@@ -629,9 +623,8 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── The solution ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>The React build</SecTitle>
           </SecHead>
           <Prose>
@@ -683,9 +676,8 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── Results & the client's words ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Results &amp; the client's words</SecTitle>
           </SecHead>
           <Bullets>
@@ -713,9 +705,8 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
         </Section>
 
         {/* ── Reflection ── */}
-        <Section data-reveal>
+        <Section>
           <SecHead>
-            <SecNum>{num()}</SecNum>
             <SecTitle>Reflection</SecTitle>
           </SecHead>
           <ReflectGrid>
@@ -750,7 +741,7 @@ export const OrchardCaseStudyPage = ({ onOpenTerms }) => {
         <RelatedWork slug="the-orchard-bar" />
 
         {/* ── CTA ── */}
-        <CTABand data-reveal>
+        <CTABand>
           <CTATitle>Need something similar?</CTATitle>
           <CTAText>
             See the live site, read the code, or get in touch about a project.
